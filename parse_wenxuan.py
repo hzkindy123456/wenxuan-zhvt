@@ -26,6 +26,38 @@ def clean(ln):
     ln = re.sub(r"[ \t　]{2,}", "　", ln)
     return ln.strip()
 
+# 句读转换表
+PUNCT_MAP = {
+    "，": "、", "；": "、", "：": "、",
+    "！": "。", "？": "。",
+    "“": "﹁", "”": "﹂",
+    "‘": "﹃", "’": "﹄",
+    "《": "︽", "》": "︾",
+    "（": "︵", "）": "︶",
+    "【": "︻", "】": "︼",
+    "…": "︙", "—": "︱",
+}
+
+def to_ju(s):
+    """简体标点 → 竖排古籍句读。"""
+    return "".join(PUNCT_MAP.get(c, c) for c in s)
+
+def short_title(title, max_len=12):
+    """缩短作品题：去掉作者前缀和"N首并序"后缀，保留篇名。"""
+    # 去掉 "作者〈篇名〉N首并序" 格式中的作者前缀
+    m = re.match(r"^[^〈]+〈([^〉]+)〉", title)
+    if m:
+        name = m.group(1)
+    else:
+        name = title
+    # 去掉 "N首并序" 后缀
+    name = re.sub(r"\d+首并序$", "", name)
+    name = re.sub(r"\d+首$", "", name)
+    # 如果仍太长，截断
+    if len(name) > max_len:
+        name = name[:max_len]
+    return name
+
 def parse():
     with open(SRC, encoding="utf-8") as f:
         lines = f.read().split("\n")
@@ -98,6 +130,18 @@ BU_HDR = r"""\documentclass{zhvt-classic}
   shukou title chars = 4,
 }
 
+\title{昭明文選}[%CAT%][2.2]\author{梁·蕭統　選}
+\maker{闲叟漫記·重製}
+
+\ExplSyntaxOn
+\AtBeginDocument{
+  \dim_set:Nn \l__zhvt_shukou_chapter_title_start_dim
+    { \l__zhvt_shukou_title_height_dim + \l__zhvt_font_size_dim * 2 }
+  \dim_set:Nn \l__zhvt_shukou_page_number_start_dim
+    { \l__zhvt_shukou_chapter_title_start_dim + \l__zhvt_shukou_chapter_title_height_dim }
+}
+\ExplSyntaxOff
+
 \begin{document}
 \xeCJKDeclareCharClass{CJK}{"25A1}
 \xeCJKDeclareCharClass{CJK}{"25A0}
@@ -109,16 +153,44 @@ BU_HDR = r"""\documentclass{zhvt-classic}
 \xeCJKDeclareCharClass{CJK}{"3016,"3017}
 \xeCJKDeclareCharClass{CJK}{"3005}
 
+\maketitle
+
+\ExplSyntaxOn
+\__zhvt_set_shukou_content:
+% 书口钤印
+\setstaticcontents * { title } {
+  \vbox_to_ht:nn { \l__zhvt_baseline_skip_dim } {
+    \vskip 14.2pt
+    \hbox_to_wd:nn { \l__zhvt_shukou_title_height_dim } {
+      \hfil
+      \includegraphics [ width = 7mm , height = 33.8mm ] { yshs.png }
+      \hfil
+    }
+  }
+}
+% 正文页码：16pt
+\setdynamiccontents * { page~number } {
+  \color{sealbrown}\vbox{\vskip 9.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{16pt}{16pt}\selectfont \zhnum{page}\hfil}}
+}
+% 章题：18pt
+\setdynamiccontents * { chapter } {
+  \color{sealbrown}\vbox{\vskip 8.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{18pt}{18pt}\selectfont \l__zhvt_title_str \quad \l__zhvt_chapter_title_tl \hfil}}
+}
+\ExplSyntaxOff
+
 """
 
 def gen_cat_tex(cat, idx):
     """一类一卷 tex：\chapter 逐作品，子篇题作章内小节"""
-    body = [BU_HDR]
-    body.append(f"\\title{{昭明文選}}[{cat['cat']}][2.2]\\author{{梁·蕭統　選}}")
+    body = [BU_HDR.replace("%CAT%", cat["cat"])]
     for w in cat["works"]:
-        # 章题：类目 + 作品题
-        body.append(f"\\chapter{{昭明文選·{cat['cat']}　{w['title']}}}")
+        # 章题：类目 + 缩短作品题（不带书名前缀）
+        st = short_title(w["title"])
+        body.append(f"\\chapter{{{cat['cat']}　{st}}}")
         for p in w["paras"]:
+            p = to_ju(p)  # 句读转换
             if SUB_RE.match(p):
                 # 子篇题：独立成列
                 body.append(f"\\hspace*{{2em}}{p}\\\\")

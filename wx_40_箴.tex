@@ -17,6 +17,18 @@
   shukou title chars = 4,
 }
 
+\title{昭明文選}[箴][2.2]\author{梁·蕭統　選}
+\maker{闲叟漫記·重製}
+
+\ExplSyntaxOn
+\AtBeginDocument{
+  \dim_set:Nn \l__zhvt_shukou_chapter_title_start_dim
+    { \l__zhvt_shukou_title_height_dim + \l__zhvt_font_size_dim * 2 }
+  \dim_set:Nn \l__zhvt_shukou_page_number_start_dim
+    { \l__zhvt_shukou_chapter_title_start_dim + \l__zhvt_shukou_chapter_title_height_dim }
+}
+\ExplSyntaxOff
+
 \begin{document}
 \xeCJKDeclareCharClass{CJK}{"25A1}
 \xeCJKDeclareCharClass{CJK}{"25A0}
@@ -28,4 +40,31 @@
 \xeCJKDeclareCharClass{CJK}{"3016,"3017}
 \xeCJKDeclareCharClass{CJK}{"3005}
 
-\title{昭明文選}[箴][2.2]\author{梁·蕭統　選}\chapter{昭明文選·箴　張茂先〈女史箴〉一首}\hspace*{2em}茫茫造化，二儀既分。散氣流形，既陶既甄。在帝庖羲，肇經天人。爰始夫婦，以及君臣。家道以正，王猷有倫。婦德尚柔，含章貞吉。婉嫕淑慎，正位居室。施衿結褵，虔恭中饋。肅慎爾儀，式瞻清懿。樊姬感莊，不食鮮禽。衛女矯桓，耳忘和音。志厲義高，而二主易心。玄熊攀檻，馮媛趍進。夫豈無畏？知死不恡！班妾有辭，割驩同輦。夫豈不懷？防微慮遠！\\\hspace*{2em}道罔隆而不殺，物無盛而不衰。日中則𣅳，月滿則微。崇猶塵積，替若駭機。人咸知飾其容，而莫知飾其性。性之不飾，或愆禮正。斧之藻之，克念作聖。出其言善，千里應之。苟違斯義，則同衾以疑。夫出言如微，而榮辱由茲。勿謂幽昧，靈監無象。勿謂玄漠，神聽無響。無矜爾榮，天道惡盈。無恃爾貴，隆隆者墜。鑒于小星，戒彼攸遂。比心螽斯，則繁爾類。歡不可以黷，寵不可以專。專實生慢，愛極則遷。致盈必損，理有固然。美者自美，翩以取尤。冶容求好，君子所讎。結恩而絕，職此之由。\\\hspace*{2em}故曰：翼翼矜矜，福所以興。靖恭自思，榮顯所期。女史司箴，敢告庶姬。\\\end{document}
+\maketitle
+
+\ExplSyntaxOn
+\__zhvt_set_shukou_content:
+% 书口钤印
+\setstaticcontents * { title } {
+  \vbox_to_ht:nn { \l__zhvt_baseline_skip_dim } {
+    \vskip 14.2pt
+    \hbox_to_wd:nn { \l__zhvt_shukou_title_height_dim } {
+      \hfil
+      \includegraphics [ width = 7mm , height = 33.8mm ] { yshs.png }
+      \hfil
+    }
+  }
+}
+% 正文页码：16pt
+\setdynamiccontents * { page~number } {
+  \color{sealbrown}\vbox{\vskip 9.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{16pt}{16pt}\selectfont \zhnum{page}\hfil}}
+}
+% 章题：18pt
+\setdynamiccontents * { chapter } {
+  \color{sealbrown}\vbox{\vskip 8.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{18pt}{18pt}\selectfont \l__zhvt_title_str \quad \l__zhvt_chapter_title_tl \hfil}}
+}
+\ExplSyntaxOff
+
+\chapter{箴　女史箴}\hspace*{2em}茫茫造化、二儀既分。散氣流形、既陶既甄。在帝庖羲、肇經天人。爰始夫婦、以及君臣。家道以正、王猷有倫。婦德尚柔、含章貞吉。婉嫕淑慎、正位居室。施衿結褵、虔恭中饋。肅慎爾儀、式瞻清懿。樊姬感莊、不食鮮禽。衛女矯桓、耳忘和音。志厲義高、而二主易心。玄熊攀檻、馮媛趍進。夫豈無畏。知死不恡。班妾有辭、割驩同輦。夫豈不懷。防微慮遠。\\\hspace*{2em}道罔隆而不殺、物無盛而不衰。日中則𣅳、月滿則微。崇猶塵積、替若駭機。人咸知飾其容、而莫知飾其性。性之不飾、或愆禮正。斧之藻之、克念作聖。出其言善、千里應之。苟違斯義、則同衾以疑。夫出言如微、而榮辱由茲。勿謂幽昧、靈監無象。勿謂玄漠、神聽無響。無矜爾榮、天道惡盈。無恃爾貴、隆隆者墜。鑒于小星、戒彼攸遂。比心螽斯、則繁爾類。歡不可以黷、寵不可以專。專實生慢、愛極則遷。致盈必損、理有固然。美者自美、翩以取尤。冶容求好、君子所讎。結恩而絕、職此之由。\\\hspace*{2em}故曰、翼翼矜矜、福所以興。靖恭自思、榮顯所期。女史司箴、敢告庶姬。\\\end{document}

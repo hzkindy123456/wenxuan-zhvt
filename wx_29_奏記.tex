@@ -17,6 +17,18 @@
   shukou title chars = 4,
 }
 
+\title{昭明文選}[奏記][2.2]\author{梁·蕭統　選}
+\maker{闲叟漫記·重製}
+
+\ExplSyntaxOn
+\AtBeginDocument{
+  \dim_set:Nn \l__zhvt_shukou_chapter_title_start_dim
+    { \l__zhvt_shukou_title_height_dim + \l__zhvt_font_size_dim * 2 }
+  \dim_set:Nn \l__zhvt_shukou_page_number_start_dim
+    { \l__zhvt_shukou_chapter_title_start_dim + \l__zhvt_shukou_chapter_title_height_dim }
+}
+\ExplSyntaxOff
+
 \begin{document}
 \xeCJKDeclareCharClass{CJK}{"25A1}
 \xeCJKDeclareCharClass{CJK}{"25A0}
@@ -28,4 +40,31 @@
 \xeCJKDeclareCharClass{CJK}{"3016,"3017}
 \xeCJKDeclareCharClass{CJK}{"3005}
 
-\title{昭明文選}[奏記][2.2]\author{梁·蕭統　選}\chapter{昭明文選·奏記　阮嗣宗〈詣蔣公〉一首}\hspace*{2em}籍死罪死罪。伏惟明公，以含一之德，據上台之位，群英翹首，俊賢抗足，開府之日，人人自以為掾屬，辟書始下，下走為首。子夏處西河之上，而文侯擁篲；鄒子居黍谷之陰，而昭王陪乘。夫布衣窮居韋帶之士，王公大人所以屈體而下之者，為道存也。籍無鄒卜之德而有其陋，猥見採擢，無以稱當。方將耕於東皋之陽，輸黍稷之稅，以避當塗者之路。負薪疲病，足力不強。補吏之召，非所克堪。乞迴謬恩，以光清舉。\\\end{document}
+\maketitle
+
+\ExplSyntaxOn
+\__zhvt_set_shukou_content:
+% 书口钤印
+\setstaticcontents * { title } {
+  \vbox_to_ht:nn { \l__zhvt_baseline_skip_dim } {
+    \vskip 14.2pt
+    \hbox_to_wd:nn { \l__zhvt_shukou_title_height_dim } {
+      \hfil
+      \includegraphics [ width = 7mm , height = 33.8mm ] { yshs.png }
+      \hfil
+    }
+  }
+}
+% 正文页码：16pt
+\setdynamiccontents * { page~number } {
+  \color{sealbrown}\vbox{\vskip 9.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{16pt}{16pt}\selectfont \zhnum{page}\hfil}}
+}
+% 章题：18pt
+\setdynamiccontents * { chapter } {
+  \color{sealbrown}\vbox{\vskip 8.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{18pt}{18pt}\selectfont \l__zhvt_title_str \quad \l__zhvt_chapter_title_tl \hfil}}
+}
+\ExplSyntaxOff
+
+\chapter{奏記　詣蔣公}\hspace*{2em}籍死罪死罪。伏惟明公、以含一之德、據上台之位、群英翹首、俊賢抗足、開府之日、人人自以為掾屬、辟書始下、下走為首。子夏處西河之上、而文侯擁篲、鄒子居黍谷之陰、而昭王陪乘。夫布衣窮居韋帶之士、王公大人所以屈體而下之者、為道存也。籍無鄒卜之德而有其陋、猥見採擢、無以稱當。方將耕於東皋之陽、輸黍稷之稅、以避當塗者之路。負薪疲病、足力不強。補吏之召、非所克堪。乞迴謬恩、以光清舉。\\\end{document}
