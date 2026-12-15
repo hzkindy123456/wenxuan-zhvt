@@ -1,0 +1,31 @@
+\documentclass{zhvt-classic}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{sealbrown}{HTML}{874434}
+\ExplSyntaxOn
+\color_set:nnn { sealbrown } { HTML } { 874434 }
+\ExplSyntaxOff
+
+\zhvtset{
+  grid color       = sealbrown,
+  main font        = GenRyuMin2TW-SB,
+  main font path   = C:/Users/Administrator/texmf/fonts/opentype/public/GenRyuMin2TW/,
+  jiazhu font      = GenRyuMin2TW-M,
+  jiazhu font path = C:/Users/Administrator/texmf/fonts/opentype/public/GenRyuMin2TW/,
+  shukou page number chars = 5,
+  shukou title chars = 4,
+}
+
+\begin{document}
+\xeCJKDeclareCharClass{CJK}{"25A1}
+\xeCJKDeclareCharClass{CJK}{"25A0}
+\xeCJKDeclareCharClass{CJK}{"25CB}
+\xeCJKDeclareCharClass{CJK}{"25CE}
+\xeCJKDeclareCharClass{CJK}{"2500}
+\xeCJKDeclareCharClass{CJK}{"2506}
+\xeCJKDeclareCharClass{CJK}{"3013}
+\xeCJKDeclareCharClass{CJK}{"3016,"3017}
+\xeCJKDeclareCharClass{CJK}{"3005}
+
+\title{昭明文選}[詔][2.2]\author{梁·蕭統　選}\chapter{昭明文選·詔　漢武帝〈詔〉一首}\hspace*{2em}詔曰：蓋有非常之功，必待非常之人。故馬或奔踶而致千里，士或有負俗之累而立功名。夫泛駕之馬，跅弛之士，亦在御之而已。其令州縣察吏民有茂才異等，可為將相及使絕國者。\\\chapter{昭明文選·詔　漢武帝〈賢良詔〉一首}\hspace*{2em}朕聞昔在唐虞，畫象而民不犯。日月所燭，罔不率俾。周之成康，刑措不用，德及鳥獸；教通四海，海外肅慎。北發渠搜，氐羌來服。星辰不孛，日月不蝕，山陵不崩，川谷不塞。麟鳳在郊藪，河洛出圖書。嗚呼！何施而臻此乎？\\\hspace*{2em}今朕獲奉宗廟，夙興以求，夜寐以思，若涉淵水，未知所濟。猗歟偉歟！何行而可以彰先帝之洪業休德？上參堯舜，下配三王，朕之不敏，不能遠德，此子大夫之所覩聞也。賢良明於古今王事之體，受策察問，咸以書對。著之于篇，朕親覽焉。\\\end{document}
