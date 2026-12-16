@@ -1,0 +1,70 @@
+\documentclass{zhvt-classic}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{sealbrown}{HTML}{874434}
+\ExplSyntaxOn
+\color_set:nnn { sealbrown } { HTML } { 874434 }
+\ExplSyntaxOff
+
+\zhvtset{
+  grid color       = sealbrown,
+  main font        = GenRyuMin2TW-SB,
+  main font path   = C:/Users/Administrator/texmf/fonts/opentype/public/GenRyuMin2TW/,
+  jiazhu font      = GenRyuMin2TW-M,
+  jiazhu font path = C:/Users/Administrator/texmf/fonts/opentype/public/GenRyuMin2TW/,
+  shukou page number chars = 5,
+  shukou title chars = 4,
+}
+
+\title{昭明文選}[教][2.2]\author{梁·蕭統　選}
+\maker{闲叟漫記·重製}
+
+\ExplSyntaxOn
+\AtBeginDocument{
+  \dim_set:Nn \l__zhvt_shukou_chapter_title_start_dim
+    { \l__zhvt_shukou_title_height_dim + \l__zhvt_font_size_dim * 2 }
+  \dim_set:Nn \l__zhvt_shukou_page_number_start_dim
+    { \l__zhvt_shukou_chapter_title_start_dim + \l__zhvt_shukou_chapter_title_height_dim }
+}
+\ExplSyntaxOff
+
+\begin{document}
+\xeCJKDeclareCharClass{CJK}{"25A1}
+\xeCJKDeclareCharClass{CJK}{"25A0}
+\xeCJKDeclareCharClass{CJK}{"25CB}
+\xeCJKDeclareCharClass{CJK}{"25CE}
+\xeCJKDeclareCharClass{CJK}{"2500}
+\xeCJKDeclareCharClass{CJK}{"2506}
+\xeCJKDeclareCharClass{CJK}{"3013}
+\xeCJKDeclareCharClass{CJK}{"3016,"3017}
+\xeCJKDeclareCharClass{CJK}{"3005}
+
+\maketitle
+
+\ExplSyntaxOn
+\__zhvt_set_shukou_content:
+% 书口钤印
+\setstaticcontents * { title } {
+  \vbox_to_ht:nn { \l__zhvt_baseline_skip_dim } {
+    \vskip 14.2pt
+    \hbox_to_wd:nn { \l__zhvt_shukou_title_height_dim } {
+      \hfil
+      \rotatebox [ origin = c ] { 90 } { \includegraphics [ width = 7mm , height = 33.8mm ] { yshs.png } }
+      \hfil
+    }
+  }
+}
+% 正文页码：16pt
+\setdynamiccontents * { page~number } {
+  \color{sealbrown}\vbox{\vskip 9.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{16pt}{16pt}\selectfont \zhnum{page}\hfil}}
+}
+% 章题：18pt
+\setdynamiccontents * { chapter } {
+  \color{sealbrown}\vbox{\vskip 8.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{18pt}{18pt}\selectfont \l__zhvt_title_str \quad \l__zhvt_chapter_title_tl \hfil}}
+}
+\ExplSyntaxOff
+
+\chapter{教　為宋公修張良廟教}\hspace*{2em}綱紀、夫盛德不泯、義存祀典、微管之歎、撫事彌深。張子房道亞黃中、照鄰殆庶、風雲玄感、蔚為帝師、夷項定漢、大拯橫流、固已參軌伊望、冠德如仁。若乃交神圯上、道契商洛、顯默之際、窅然難究、淵流浩瀁、莫測其端矣。\\\hspace*{2em}塗次舊沛、佇駕留城、靈廟荒頓、遺像陳昧、撫事懷人、永歎寔深。過大梁者、或佇想於夷門、游九京者、亦流連於隨會。擬之若人、亦足以云。可改構棟宇、脩飾丹青、蘋蘩行潦、以時致薦。抒懷古之情、存不刊之烈。主者施行。\\\chapter{教　為宋公修楚元王墓教}\hspace*{2em}綱紀、夫褒賢崇德、千載彌光、尊本敬始、義隆自遠。楚元王積仁基德、啟藩斯境、素風道業、作範後昆。本支之祚、實隆鄙宗、遺芳餘烈、奮乎百世。而丘封翳然、墳塋莫翦。感遠存往、慨然永懷。夫愛人懷樹、甘棠且猶勿翦、追甄墟墓、信陵尚或不泯。況瓜瓞所興、開元自本者乎。可蠲復近墓五家、長給灑掃。便可施行。\\\end{document}

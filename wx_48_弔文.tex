@@ -1,0 +1,70 @@
+\documentclass{zhvt-classic}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{sealbrown}{HTML}{874434}
+\ExplSyntaxOn
+\color_set:nnn { sealbrown } { HTML } { 874434 }
+\ExplSyntaxOff
+
+\zhvtset{
+  grid color       = sealbrown,
+  main font        = GenRyuMin2TW-SB,
+  main font path   = C:/Users/Administrator/texmf/fonts/opentype/public/GenRyuMin2TW/,
+  jiazhu font      = GenRyuMin2TW-M,
+  jiazhu font path = C:/Users/Administrator/texmf/fonts/opentype/public/GenRyuMin2TW/,
+  shukou page number chars = 5,
+  shukou title chars = 4,
+}
+
+\title{昭明文選}[弔文][2.2]\author{梁·蕭統　選}
+\maker{闲叟漫記·重製}
+
+\ExplSyntaxOn
+\AtBeginDocument{
+  \dim_set:Nn \l__zhvt_shukou_chapter_title_start_dim
+    { \l__zhvt_shukou_title_height_dim + \l__zhvt_font_size_dim * 2 }
+  \dim_set:Nn \l__zhvt_shukou_page_number_start_dim
+    { \l__zhvt_shukou_chapter_title_start_dim + \l__zhvt_shukou_chapter_title_height_dim }
+}
+\ExplSyntaxOff
+
+\begin{document}
+\xeCJKDeclareCharClass{CJK}{"25A1}
+\xeCJKDeclareCharClass{CJK}{"25A0}
+\xeCJKDeclareCharClass{CJK}{"25CB}
+\xeCJKDeclareCharClass{CJK}{"25CE}
+\xeCJKDeclareCharClass{CJK}{"2500}
+\xeCJKDeclareCharClass{CJK}{"2506}
+\xeCJKDeclareCharClass{CJK}{"3013}
+\xeCJKDeclareCharClass{CJK}{"3016,"3017}
+\xeCJKDeclareCharClass{CJK}{"3005}
+
+\maketitle
+
+\ExplSyntaxOn
+\__zhvt_set_shukou_content:
+% 书口钤印
+\setstaticcontents * { title } {
+  \vbox_to_ht:nn { \l__zhvt_baseline_skip_dim } {
+    \vskip 14.2pt
+    \hbox_to_wd:nn { \l__zhvt_shukou_title_height_dim } {
+      \hfil
+      \rotatebox [ origin = c ] { 90 } { \includegraphics [ width = 7mm , height = 33.8mm ] { yshs.png } }
+      \hfil
+    }
+  }
+}
+% 正文页码：16pt
+\setdynamiccontents * { page~number } {
+  \color{sealbrown}\vbox{\vskip 9.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{16pt}{16pt}\selectfont \zhnum{page}\hfil}}
+}
+% 章题：18pt
+\setdynamiccontents * { chapter } {
+  \color{sealbrown}\vbox{\vskip 8.2pt \hbox to \l__zhvt_shukou_chapter_title_height_dim
+    {\hfil \fontsize{18pt}{18pt}\selectfont \l__zhvt_title_str \quad \l__zhvt_chapter_title_tl \hfil}}
+}
+\ExplSyntaxOff
+
+\chapter{弔文　弔屈原文}\hspace*{2em}誼為長沙王沙王太傅、既以謫去、意不自得、及渡湘水、為賦以弔屈原。屈原、楚賢臣也、被讒放逐、作離騷賦、其終篇曰、「已矣哉。國無人兮、莫我知也。」遂自投汨羅而死。誼追傷之、因自喻。其辭曰、\\\hspace*{2em}恭承嘉惠兮、俟罪長沙。側聞屈原兮、自沈汨羅。造託湘流兮、敬弔先生。遭世罔極兮、乃殞厥身。嗚呼哀哉。逢時不祥。鸞鳳伏竄兮、鴟梟翱翔。闒茸尊顯兮、讒諛得志。賢聖逆曳兮、方正倒植。世謂隨夷為溷兮、謂跖蹻為廉。莫邪為鈍兮、鉛刀為銛。吁嗟默默、生之無故兮。斡棄周鼎、寶康瓠兮。騰駕罷牛、驂蹇驢兮。驥垂兩耳、服鹽車兮。章甫薦履、漸不可久兮。嗟苦先生、獨離此咎兮。\\\hspace*{2em}訊曰、已矣。國其莫我知兮、獨壹鬱其誰語。鳳漂漂其高逝兮、固自引而遠去。襲九淵之神龍兮、沕深潛以自珍。偭蟂獺以隱處兮、夫豈從蝦與蛭螾。所貴聖人之神德兮、遠濁世而自藏。使騏驥可得系而羈兮、豈云異夫犬羊。般紛紛其離此尤兮、亦夫子之故也。歷九州而相其君兮、何必懷此都也。鳳凰翔于千仞兮、覽德輝而下之。見細德之險徵兮、遙曾擊而去之。彼尋常之汙瀆兮、豈能容夫吞舟之巨魚。橫江湖之鱣鯨兮、固將制於螻蟻。\\\chapter{弔文　弔魏武帝文}\hspace*{2em}元康八年、機始以臺郎出補著作、遊乎祕閣、而見魏武帝遺令、愾然嘆息、傷懷者久之。\\\hspace*{2em}客曰、夫始終者、萬物之大歸、死生者、性命之區域。是以臨喪殯而後悲、覩陳根而絕哭。今乃傷心百年之際、興哀無情之地、意者無乃知哀之可有、而未識情之可無乎。\\\hspace*{2em}機荅之曰、夫日食由乎交分、山崩起於朽壤、亦云數而已矣。然百姓怪焉者、豈不以資高明之質、而不免卑濁之累、居常安之勢、而終嬰傾離之患故乎。夫以迴天倒日之力、而不能振形骸之內、濟世夷難之智、而受困魏闕之下。已而格乎上下者、藏於區區之木、光于四表者、翳乎蕞爾之土。雄心摧於弱情、壯圖終於哀志。長筭屈於短日、遠迹頓於促路。嗚呼。豈特瞽史之異闕景、黔黎之怪頹岸乎。觀其所以顧命冢嗣、貽謀四子、經國之略既遠、隆家之訓亦弘。又云、「吾在軍中、持法是也。至小忿怒、大過失、不當効也。」善乎達人之讜言矣。持姬女而指季豹以示四子曰、「以累汝。」因泣下。傷哉。曩以天下自任、今以愛子託人。同乎盡者無餘、而得乎亡者無存。然而婉孌房闥之內、綢繆家人之務、則幾乎密與。又曰、「吾婕妤妓人、皆著銅爵臺。於臺堂上施八尺床、繐帳、朝晡上脯糒之屬。月朝十五、輒向帳作妓。汝等時時登銅爵臺、望吾西陵墓田。」又云、「餘香可分與諸夫人。諸舍中無所為、學作履組賣也。吾歷官所得綬、皆著藏中。吾餘衣裘、可別為一藏。不能者、兄弟可共分之。」既而竟分焉。亡者可以勿求、存者可以勿違、求與違不其兩傷乎。悲夫。愛有大而必失、惡有甚而必得、智惠不能去其惡、威力不能全其愛。故前識所不用心、而聖人罕言焉。若乃繫情累於外物、留曲念於閨房、亦賢俊之所宜廢乎。於是遂憤懣而獻弔云爾。\\\hspace*{2em}接皇漢之末緒、值王途之多違。佇重淵以育鱗、撫慶雲而遐飛。運神道以載德、乘靈風而扇威。摧群雄而電擊、舉勍敵其如遺。指八極以遠略、必翦焉而後綏。釐三才之闕典、啟天地之禁闈。舉脩網之絕紀、紐大音之解徽。掃雲物以貞觀、要萬途而來歸。丕大德以宏覆、援日月而齊暉。濟元功於九有、固舉世之所推。\\\hspace*{2em}彼人事之大造、夫何往而不臻。將覆簣於浚谷、擠為山乎九天。苟理窮而性盡、豈長筭之所研。悟臨川之有悲、固梁木其必顛。當建安之三八、實大命之所艱。雖光昭於曩載、將稅駕於此年。\\\hspace*{2em}惟降神之緜邈、眇千載而遠期。信斯武之未喪、膺靈符而在茲。雖龍飛於文昌、非王心之所怡。憤西夏以鞠旅、溯秦川而舉旗。踰鎬京而不豫、臨渭濱而有疑。冀翌日之云瘳、彌四旬而成災。詠歸途以反旆、登崤澠而朅來。次洛汭而大漸、指六軍曰念哉。\\\hspace*{2em}伊君王之赫奕、寔終古之所難。威先天而蓋世、力盪海而拔山。厄奚險而弗濟、敵何彊而不殘。每因禍以禔福、亦踐危而必安。迄在茲而蒙昧、慮噤閉而無端。委軀命以待難、痛沒世而永言。撫四子以深念、循膚體而頹嘆。迨營魄之未離、假餘息乎音翰。執姬女以嚬瘁、指季豹而漼焉。氣衝襟以嗚咽、涕垂睫而汍瀾。\\\hspace*{2em}違率土以靖寐、戢彌天乎一棺。咨宏度之峻邈、壯大業之允昌。思居終而卹始、命臨沒而肇揚。援貞咎以惎悔、雖在我而不臧。惜內顧之纏緜、恨末命之微詳。紆廣念於履組、塵清慮於餘香。結遺情之婉孌、何命促而意長。陳法服於帷座、陪窈窕於玉房。宣備物於虛器、發哀音於舊倡。矯慼容以赴節、掩零淚而薦觴。物無微而不存、體無惠而不亡。庶聖靈之響像、想幽神之復光。苟形聲之翳沒、雖音景其必藏。徽清絃而獨奏、進脯糒而誰嘗。悼繐帳之冥漠、怨西陵之茫茫。登爵臺而群悲、眝美目其何望。既睎古以遺累、信簡禮而薄葬。彼裘紱於何有、貽塵謗於後王。嗟大戀之所存、故雖哲而不忘。覽遺籍以慷慨、獻茲文而悽傷。\\\hspace*{2em}祭文\\\chapter{弔文　祭古冢文}\hspace*{2em}東府掘城北壍、入丈餘、得古冢、上無封域、不用塼甓。以木為槨、中有二棺、正方、兩頭無和。明器之屬、材瓦銅漆、有數十種、多異形、不可盡識。刻木為人、長三尺、可有二十餘頭、初開見、悉是人形、以物棖撥之、應手灰滅。棺上有五銖錢百餘枚、水中有甘蔗節及梅李核瓜瓣、皆浮出不甚爛壞。銘志不存、世代不可得而知也。公命城者改埋於東岡、祭之以豚酒。既不知其名字遠近、故假為之號曰冥漠君云爾。\\\hspace*{2em}元嘉七年九月十四日、司徒御屬領直兵令史、統作城錄事、臨漳令亭侯朱林、具豚醪之祭、敬薦冥漠君之靈、\\\hspace*{2em}忝揔徒旅、板築是司。窮泉為壍、聚壤成基。一槨既啟、雙棺在茲。捨畚悽愴、縱鍤漣而。芻靈已毀、塗車既摧。几筵糜腐、俎豆傾低。盤或梅李、盎或醢醯。蔗傳餘節、瓜表遺犀。追惟夫子、生自何代。曜質幾年。潛靈幾載。為壽為夭。寧顯寧晦。銘誌湮滅、姓字不傳。今誰子後。曩誰子先。功名美惡、如何蔑然。\\\hspace*{2em}百堵皆作、十仞斯齊。墉不可轉、壍不可迴。黃腸既毀、便房已頹。循題興念、撫俑增哀。射聲垂仁、廣漢流渥。祠骸府阿、掩骼城曲。仰羨古風、為君改卜。輪移北隍、窀穸東麓。壙即新營、棺仍舊木。合葬非古、周公所存。敬遵昔義、還祔雙魂。酒以兩壺、牲以特豚。幽靈髣髴、歆我犧樽。嗚呼哀哉。\\\chapter{弔文　祭屈原文}\hspace*{2em}惟有宋五年月日、湘州刺史吳郡張邵、恭承帝命、建旟舊楚。訪懷沙之淵、得捐珮之浦。弭節羅潭、艤舟汨渚。乃遣戶曹掾某、敬祭故楚三閭大夫屈君之靈、\\\hspace*{2em}蘭薰而摧、玉縝則折。物忌堅芳、人諱明潔。曰若先生、逢辰之缺。溫風怠時、飛霜急節。\\\hspace*{2em}嬴芉遘紛、昭懷不端、謀折儀尚、貞蔑椒蘭。身絕郢闕、迹遍湘干。比物荃蓀、連類龍鸞。\\\hspace*{2em}聲溢金石、志華日月。如彼樹芳、實穎實發。望汨心欷、瞻羅思越。藉用可塵、昭忠難闕。\\\chapter{弔文　祭顏光祿文}\hspace*{2em}維宋孝建三年。九月癸丑朔十九日辛未、王君以山羞野酌、敬祭顏君之靈、\\\hspace*{2em}嗚呼哀哉。夫德以道樹、禮以仁清。惟君之懿、早歲飛聲。義窮機彖、文蔽班楊。性婞剛潔、志度淵英。登朝光國、實宋之華。才通漢魏、譽浹龜沙。服爵帝典、棲志雲阿。清交素友、比景共波。氣高叔夜、嚴方仲舉。逸翮獨翔、孤風絕侶。流連酒德、嘯歌琴緒。\\\hspace*{2em}遊顧移年、契闊燕處。春風首時、爰談爰賦。秋露未凝、歸神太素。明發晨駕、瞻廬望路。心悽目泫、情條雲互。涼陰掩軒、娥月寢耀。微燈動光、几牘誰炤。衾衽長塵、絲竹罷調。擥悲蘭宇、屑涕松嶠。古來共盡、牛山有淚。非獨昊天、殲我明懿。以此忍哀、敬陳奠饋。申酌長懷、顧望歔欷。嗚呼哀哉。\\\end{document}
